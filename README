@@ -1,0 +1,12 @@
+Matlab and SageMath calculations used in 
+
+[BP] Sage Bothwell and Clayton Petsche. Arithmetic normality and pseudorandomness of p-adic scaling maps
+     Preprint (2026), arXiv [math.NT]: https://arxiv.org/abs/2611.37793 
+
+AUTHORS: Sage Bothwell and Clayton Petsche 
+
+LICENSE: BSD 3-Clause 
+
+The files in this distribution are
+Champernowne Seed Generator.m --  Calculates the first N 2-adic digits of a seed corresponding to a given itinerary sequence, applied to find the normal seed associated to the Champernowne sequence, in section of [BP]Normal Seed Testing.m --  Calculates the word frequency ratios in tables 1 and 2 of [BP]
+Word Frequency Pseudorandom.m -- Calculates the pseudorandom probabilities in Tables 3 and 4 of [BP]Word Frequency True Random.txt --  Calculates the true random probabilities in Tables 3 and 4 of [BP]

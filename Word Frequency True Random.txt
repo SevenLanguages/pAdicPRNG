@@ -1,0 +1,198 @@
++*In[54]:*+
+[source, ipython3]
+----
+N=240
+mu=N/2
+sigma=sqrt(N)/2
+q=1
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+binomial(N,n)
+print(RR(x/2^N))
+----
+
+
++*Out[54]:*+
+----
+0.667066968665070
+----
+
+
++*In[55]:*+
+[source, ipython3]
+----
+N=240
+mu=N/2
+sigma=sqrt(N)/2
+q=2
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+binomial(N,n)
+print(RR(x/2^N))
+----
+
+
++*Out[55]:*+
+----
+0.954837582245507
+----
+
+
++*In[56]:*+
+[source, ipython3]
+----
+N=240
+mu=N/2
+sigma=sqrt(N)/2
+q=3
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+binomial(N,n)
+print(RR(x/2^N))
+----
+
+
++*Out[56]:*+
+----
+0.997654554771446
+----
+
+
++*In[59]:*+
+[source, ipython3]
+----
+N=240
+mu=(N-1)/4
+sigma=sqrt(N+1)/4
+q=1
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+binomial(N+1,2*n+1)
+print(RR(x/2^N))
+----
+
+
++*Out[59]:*+
+----
+0.697304825496031 
+----
+
+
++*In[58]:*+
+[source, ipython3]
+----
+N=240
+mu=(N-1)/4
+sigma=sqrt(N+1)/4
+q=2
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+binomial(N+1,2*n+1)
+print(RR(x/2^N))
+----
+
+
++*Out[58]:*+
+----
+0.960947093692070 
+----
+
+
++*In[60]:*+
+[source, ipython3]
+----
+N=240
+mu=(N-1)/4
+sigma=sqrt(N+1)/4
+q=3
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+binomial(N+1,2*n+1)
+print(RR(x/2^N))
+----
+
+
++*Out[60]:*+
+----
+0.997033580111012 
+----
+
+
++*In[61]:*+
+[source, ipython3]
+----
+def ZeroZeroCount(N,n):
+    x=0
+    for k in [n+1..int((N+n+1)/2)]:
+        x = x + binomial(k-1,n)*binomial(N-k+1,k-n)
+    return x
+----
+
+
++*In[62]:*+
+[source, ipython3]
+----
+N=240
+mu=(N-1)/4
+sigma=sqrt(5*N-7)/4
+q=1
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+ZeroZeroCount(N,n)
+print(RR(x/2^N))
+----
+
+
++*Out[62]:*+
+----
+0.674083483302050 
+----
+
+
++*In[63]:*+
+[source, ipython3]
+----
+N=240
+mu=(N-1)/4
+sigma=sqrt(5*N-7)/4
+q=2
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+ZeroZeroCount(N,n)
+print(RR(x/2^N))
+----
+
+
++*Out[63]:*+
+----
+0.957904489750471 
+----
+
+
++*In[64]:*+
+[source, ipython3]
+----
+N=240
+mu=(N-1)/4
+sigma=sqrt(5*N-7)/4
+q=3
+x=0
+for n in [0..N]:
+    if mu - q*sigma <= n and n <= mu + q*sigma:
+        x=x+ZeroZeroCount(N,n)
+print(RR(x/2^N))
+----
+
+
++*Out[64]:*+
+----
+0.997178272370678 
+----
